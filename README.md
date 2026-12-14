@@ -1,3 +1,5 @@
+<img src="https://github.com/bundle-direct.png" alt="Bundle" width="64" height="64">
+
 # BundleSDK (Swift)
 
 The official Bundle SDK for Swift: iOS 16+, macOS 13+, tvOS, watchOS, visionOS and Linux. Guides: https://bundle.direct/developers/sdks
