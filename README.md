@@ -20,7 +20,7 @@ let sent = try await bundle.chat.postMessage(.init(channel: "C123", text: "Hello
 Swift Package Manager, in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/bundle-direct/bundle-swift", from: "0.1.0")
+.package(url: "https://github.com/bundle-direct/bundle-swift", from: "0.1.1")
 ```
 
 or in Xcode: File → Add Package Dependencies… → `https://github.com/bundle-direct/bundle-swift`, product `BundleSDK`.

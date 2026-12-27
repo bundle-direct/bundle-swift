@@ -1,6 +1,6 @@
 // swift-tools-version: 5.9
 // BundleSDK: the official Bundle SDK for Swift (iOS, macOS, tvOS, watchOS, visionOS, Linux).
-// Sources/BundleSDK/Generated is made by Apple's Swift OpenAPI Generator from the public OpenAPI spec;
+// Sources/BundleSDK/Generated is made by Apple's Swift OpenAPI Generator from ../spec/openapi.json (scripts/generate.sh);
 // the rest of Sources/BundleSDK is the thin Slack-style runtime on top.
 import PackageDescription
 

@@ -178,7 +178,7 @@ final class UserTokenUploadSocketTests: XCTestCase {
     func testExchangeWithVerifierAndRefresh() async throws {
         let t = FakeTransport([
             (200, #"{"ok":true,"authed_user":{"id":"U1","access_token":"bxp-1","token_type":"user","refresh_token":"bxr-1","expires_in":43200}}"#, [:]),
-            (200, #"{"ok":true,"authed_user":{"access_token":"bxp-2","refresh_token":"bxr-2","expires_in":43200}}"#, [:]),
+            (200, #"{"ok":true,"app_id":"A1","team":{"id":"W1"},"authed_user":{"id":"U1","scope":"search:read","token_type":"user","access_token":"bxp-2","refresh_token":"bxr-2","expires_in":43200},"access_token":"bxp-2","token_type":"user","refresh_token":"bxr-2","expires_in":43200}"#, [:]),
         ])
         let res = try await OAuth.exchangeCode(clientID: "A1", code: "c", codeVerifier: "v", baseURL: base, transport: t)
         XCTAssertEqual(res.authedUser?.accessToken, "bxp-1")
@@ -186,6 +186,8 @@ final class UserTokenUploadSocketTests: XCTestCase {
         XCTAssertNil(t.sent[0].request.headerFields[.authorization])
         let next = try await OAuth.refreshToken(clientID: "A1", refreshToken: "bxr-1", baseURL: base, transport: t)
         XCTAssertEqual(next.authedUser?.refreshToken, "bxr-2")
+        XCTAssertEqual(next.tokenType, .user)
+        XCTAssertEqual(next.refreshToken, "bxr-2")
         XCTAssertEqual(Set(t.sent[1].body.split(separator: "&").map(String.init)), ["client_id=A1", "grant_type=refresh_token", "refresh_token=bxr-1"])
     }
 

@@ -10,7 +10,7 @@ import OpenAPIURLSession
 /// Each group (`chat`, `conversations`, …) calls the client Swift OpenAPI Generator made from the spec. `ok: false`
 /// throws `BundleAPIError`; 429 waits `Retry-After` or throws `RateLimitedError`.
 public struct BundleClient: Sendable {
-    public static let version = "0.1.0"
+    public static let version = "0.1.1"
     public static let defaultBaseURL = URL(string: "https://app.bundle.direct")!
 
     /// The generated client underneath, for operations the groups don't cover yet.
